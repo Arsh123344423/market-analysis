@@ -20,8 +20,14 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_score, recall_score, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path(__file__).resolve().parent.parent
-COMPILED_DIR = ROOT / "data" / "compiled"
+_BASE_DIR = Path(__file__).resolve().parent
+ROOT = _BASE_DIR.parent
+DATA_DIR = (
+    ROOT / "data"
+    if (ROOT / "data" / "compiled" / "market_daily.csv").exists()
+    else _BASE_DIR / "data"
+)
+COMPILED_DIR = DATA_DIR / "compiled"
 
 SERIES_KEYS = ["brent_usd", "usd_inr", "brent_inr", "nifty_50", "nifty_500"]
 SERIES_LABELS = {
@@ -43,7 +49,7 @@ Frequency = Literal["daily", "weekly", "monthly", "annual"]
 ReturnType = Literal["log", "pct"]
 CrudeBasis = Literal["usd", "inr"]
 
-EVENTS_CSV = ROOT / "data" / "market_events.csv"
+EVENTS_CSV = DATA_DIR / "market_events.csv"
 
 
 def _parse_event_window(raw_date: str) -> tuple[pd.Timestamp, pd.Timestamp, int, str]:

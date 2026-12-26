@@ -1,0 +1,11 @@
+field,description,source,unit,derivation,notes
+date,ISO 8601 trading date (YYYY-MM-DD),Common inner-join calendar,Date,Derived from NSE & FRED,Only dates with valid non-null observations across all 4 raw series.
+brent_usd,Europe Brent Spot Price FOB,FRED / U.S. EIA (DCOILBRENTEU),USD / barrel,Raw daily close,Daily spot price; '.' missing markers on US/UK holidays dropped.
+usd_inr,India / U.S. Foreign Exchange Rate,FRED / Federal Reserve H.10 (DEXINUS),INR per 1 USD,Raw daily noon buying rate,Higher value = weaker INR (INR depreciation). US holiday blanks dropped.
+brent_inr,Brent Crude priced in Indian Rupees,Derived,INR / barrel,brent_usd * usd_inr,Captures combined global oil price + INR currency effect for Indian importers.
+nifty_50,Nifty 50 Index Close,NSE India Historical Index Archive,Index points (PRI),Raw daily close,"Price Return Index (PRI), not TRI. Excludes dividends; ~1.2-1.5%/yr drift has negligible effect on daily/weekly return correlations."
+nifty_500,Nifty 500 Index Close,NSE India Historical Index Archive,Index points (PRI),Raw daily close,"Broad market benchmark (~95%+ of NSE free-float market cap), PRI."
+nifty_50_open/high/low,Nifty 50 OHLC intraday levels,NSE India Historical Index Archive,Index points (PRI),Raw daily OHLC,Retained for completeness and intraday sanity checks.
+nifty_500_open/high/low,Nifty 500 OHLC intraday levels,NSE India Historical Index Archive,Index points (PRI),Raw daily OHLC,Retained for completeness and intraday sanity checks.
+*_log_ret,Logarithmic period return,Derived,Natural log ratio,ln(P_t / P_{t-1}),"Primary series for correlation, rolling, lead-lag, and OLS beta (symmetric, time-additive, avoids spurious level correlation)."
+*_pct_ret,Simple percentage period return,Derived,Percent (%),(P_t / P_{t-1} - 1) * 100,Available as toggle for intuition and IC reporting.

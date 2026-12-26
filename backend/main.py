@@ -15,7 +15,7 @@ import pair_analytics as pa
 from query_engine import answer_question, explain_range, gemini_enabled
 
 ROOT = Path(__file__).resolve().parent.parent
-COMPILED_DIR = ROOT / "data" / "compiled"
+COMPILED_DIR = an.COMPILED_DIR
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 app = FastAPI(title="Crude, Rupee & Nifty Correlation API", version="1.0.0")
@@ -199,3 +199,13 @@ if FRONTEND_DIST.exists():
         if full_path and candidate.is_file():
             return FileResponse(candidate)
         return FileResponse(FRONTEND_DIST / "index.html")
+else:
+
+    @app.get("/")
+    def api_root():
+        return {
+            "status": "ok",
+            "service": "Crude, Rupee & Nifty Correlation API",
+            "health": "/api/health",
+            "docs": "/docs",
+        }
