@@ -6,6 +6,7 @@ Full-stack macro-markets research dashboard analyzing **10.7 years** of aligned 
 
 ## Key Features
 
+
 - **Reproducible ETL pipeline** (`backend/build_dataset.py`) compiling raw NSE India and FRED CSVs into an aligned daily CSV, multi-sheet Excel workbook, data dictionary, and JSON audit log.
 - **Multi-frequency & level-trap correlation heatmap** (`daily`, `weekly`, `monthly`, `annual`, plus raw price `Levels` toggle to expose spurious trend correlation).
 - **Normalized multi-series comparison** (`0–100` min–max, `Z-score`, and `Base 100` modes) with toggleable series and drag-to-select date range analysis.
