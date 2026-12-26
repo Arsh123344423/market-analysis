@@ -1,0 +1,240 @@
+{
+  "generated_at_utc": "2026-12-25T04:33:59+00:00",
+  "overlap_window": {
+    "start": "2016-04-18",
+    "end": "2026-12-18"
+  },
+  "aligned_common_trading_days": 2492,
+  "aligned_date_min": "2016-04-18",
+  "aligned_date_max": "2026-12-18",
+  "calendar_alignment_method": "Strict inner join on common non-null trading days across NSE India, FRED Europe Brent Spot (DCOILBRENTEU), and Federal Reserve H.10 USD/INR (DEXINUS). No forward-filling is used in the primary dataset to avoid artificially zeroing returns and attenuating daily correlations.",
+  "holiday_mismatches": {
+    "nse_days_dropped_missing_fred_brent_or_fx": 155,
+    "fred_days_dropped_missing_nse": 128,
+    "sample_dropped_nse_dates": [
+      "2026-06-19",
+      "2026-07-03",
+      "2026-08-31",
+      "2026-09-07",
+      "2026-10-12",
+      "2026-11-08",
+      "2026-11-11",
+      "2026-11-26"
+    ],
+    "sample_dropped_fred_dates": [
+      "2026-05-01",
+      "2026-05-28",
+      "2026-06-26",
+      "2026-09-14",
+      "2026-10-02",
+      "2026-10-20",
+      "2026-11-10",
+      "2026-11-24"
+    ]
+  },
+  "sources": {
+    "nifty_50": {
+      "files_count": 11,
+      "raw_rows": 2652,
+      "unique_rows": 2651,
+      "duplicate_rows_removed": 1,
+      "duplicate_dates": [
+        "2024-12-23"
+      ],
+      "value_conflicts": 0,
+      "non_numeric_dropped": 0,
+      "date_min": "2016-04-18",
+      "date_max": "2026-12-24"
+    },
+    "nifty_500": {
+      "files_count": 11,
+      "raw_rows": 2652,
+      "unique_rows": 2651,
+      "duplicate_rows_removed": 1,
+      "duplicate_dates": [
+        "2024-12-23"
+      ],
+      "value_conflicts": 0,
+      "non_numeric_dropped": 0,
+      "date_min": "2016-04-18",
+      "date_max": "2026-12-24"
+    },
+    "brent_usd": {
+      "file": "data/brend crude/DCOILBRENTEU.csv",
+      "raw_rows": 2798,
+      "missing_markers_dropped": 74,
+      "duplicate_rows_removed": 0,
+      "valid_rows": 2724,
+      "date_min": "2016-04-01",
+      "date_max": "2026-12-22"
+    },
+    "usd_inr": {
+      "file": "data/usd_inr change/DEXINUS.csv",
+      "raw_rows": 2796,
+      "missing_markers_dropped": 119,
+      "duplicate_rows_removed": 0,
+      "valid_rows": 2677,
+      "date_min": "2016-04-01",
+      "date_max": "2026-12-18"
+    }
+  },
+  "sanity_checks": {
+    "all_prices_positive": true,
+    "zero_nans_in_levels": true,
+    "nifty_50_close_outside_intraday_hl": 0,
+    "note_brent_vs_wti": "Europe Brent Spot (DCOILBRENTEU) remained strictly positive during Apr 2020 (min=9.12 USD/bbl on 2020-04-21); unlike WTI May 2020 futures, log returns are well-defined everywhere."
+  },
+  "index_version_note": {
+    "used": "Price Return Index (PRI)",
+    "why": "NSE India's historical index archive provides PRI continuously back to 2016 without gaps. Dividends represent a smooth ~1.2-1.5% annual yield drift that shifts cumulative levels over 10 years, but changes daily/weekly/monthly return correlations and OLS betas by less than ~0.005."
+  },
+  "top_abs_daily_moves_retained": {
+    "brent_usd": [
+      {
+        "date": "2020-04-03",
+        "pct_change": 62.53,
+        "level": 24.33
+      },
+      {
+        "date": "2020-04-22",
+        "pct_change": 50.99,
+        "level": 13.77
+      },
+      {
+        "date": "2020-04-21",
+        "pct_change": -47.47,
+        "level": 9.12
+      },
+      {
+        "date": "2020-05-05",
+        "pct_change": 24.8,
+        "level": 25.46
+      },
+      {
+        "date": "2020-03-31",
+        "pct_change": -22.62,
+        "level": 14.85
+      }
+    ],
+    "usd_inr": [
+      {
+        "date": "2018-12-10",
+        "pct_change": 2.24,
+        "level": 72.44
+      },
+      {
+        "date": "2020-03-26",
+        "pct_change": -1.93,
+        "level": 74.89
+      },
+      {
+        "date": "2018-08-13",
+        "pct_change": 1.66,
+        "level": 70.02
+      },
+      {
+        "date": "2019-08-05",
+        "pct_change": 1.65,
+        "level": 70.8
+      },
+      {
+        "date": "2021-02-26",
+        "pct_change": 1.62,
+        "level": 73.92
+      }
+    ],
+    "brent_inr": [
+      {
+        "date": "2020-04-03",
+        "pct_change": 62.18,
+        "level": 1854.92
+      },
+      {
+        "date": "2020-04-22",
+        "pct_change": 49.99,
+        "level": 1052.58
+      },
+      {
+        "date": "2020-04-21",
+        "pct_change": -47.2,
+        "level": 701.78
+      },
+      {
+        "date": "2020-05-05",
+        "pct_change": 24.94,
+        "level": 1927.83
+      },
+      {
+        "date": "2020-03-31",
+        "pct_change": -22.55,
+        "level": 1119.54
+      }
+    ],
+    "nifty_50": [
+      {
+        "date": "2020-03-23",
+        "pct_change": -12.98,
+        "level": 7610.25
+      },
+      {
+        "date": "2020-04-07",
+        "pct_change": 8.76,
+        "level": 8792.2
+      },
+      {
+        "date": "2020-03-12",
+        "pct_change": -8.3,
+        "level": 9590.15
+      },
+      {
+        "date": "2020-03-16",
+        "pct_change": -7.61,
+        "level": 9197.4
+      },
+      {
+        "date": "2020-03-25",
+        "pct_change": 6.62,
+        "level": 8317.85
+      }
+    ],
+    "nifty_500": [
+      {
+        "date": "2020-03-23",
+        "pct_change": -12.81,
+        "level": 6243.0
+      },
+      {
+        "date": "2020-03-12",
+        "pct_change": -8.32,
+        "level": 7901.35
+      },
+      {
+        "date": "2020-04-07",
+        "pct_change": 7.69,
+        "level": 7149.0
+      },
+      {
+        "date": "2020-03-16",
+        "pct_change": -7.0,
+        "level": 7591.9
+      },
+      {
+        "date": "2024-06-04",
+        "pct_change": -6.76,
+        "level": 20323.85
+      }
+    ]
+  },
+  "resampled_counts": {
+    "daily_returns": 2491,
+    "weekly_returns": 556,
+    "monthly_returns": 128,
+    "annual_returns": 10
+  },
+  "known_limits": [
+    "Timezone lag: NSE closes at 15:30 IST (10:00 UTC); Federal Reserve H.10 USD/INR is a 12:00 ET (16:00/17:00 UTC) noon buying rate; Europe Brent Spot reflects London close. Daily lag-0 correlations therefore contain ~5-7 hours of asynchronous pricing \u2014 tested explicitly via lead-lag analysis.",
+    "Weekend/holiday gaps: 1-day returns immediately after a dropped holiday span 2+ calendar days. Weekly and monthly returns mitigate this.",
+    "Price Return Index (PRI) excludes reinvested dividends; absolute total returns are understated by ~1.2-1.5%/yr.",
+    "FRED DEXINUS ends slightly earlier than NSE in Dec 2026 (2026-12-18 vs 2026-12-24), setting the aligned end date to 2026-12-18."
+  ]
+}

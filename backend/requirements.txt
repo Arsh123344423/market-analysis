@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn>=0.32
+pandas>=2.2
+numpy>=2.0
+scipy>=1.14
+scikit-learn>=1.5
+openpyxl>=3.1
+pydantic>=2.9
+google-genai>=3.8.0
